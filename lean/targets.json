@@ -9,5 +9,36 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-235104-6C76-FibonacciFactorPalindromicLimsup",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $f=abaababaabaab\\cdots$ be the infinite Fibonacci word, the fixed point beginning with $a$ of the substitution $a\\mapsto ab$, $b\\mapsto a$. For a finite word $w$, let $|w|_{\\mathrm{pal}}$ be the least number of nonempty palindromes whose concatenation is $w$. For each length $n$, set\n\n$$\\mathrm{PL}_f(n)=\\max\\{|w|_{\\mathrm{pal}}:w\\text{ is a factor of length }n\\text{ in }f\\}.$$\n\nProve or disprove the conjecture\n\n$$\\limsup_{n\\to\\infty}\\frac{\\mathrm{PL}_f(n)}{\\ln n}=\\frac{2}{3\\ln\\tau},\\qquad \\tau=\\frac{1+\\sqrt5}{2}.$$",
+          "title": "Ambrož–Kadlec–Masáková–Pelantová conjecture on the palindromic length of Fibonacci factors",
+          "value": "The sharp constant quantifies how many palindromic pieces the most costly contiguous blocks of a given length can require in the Fibonacci word."
+        },
+        "zh": {
+          "statement": "设 $f=abaababaabaab\\cdots$ 是无限斐波那契词，即替换 $a\\mapsto ab$、$b\\mapsto a$ 的以 $a$ 开头的不动点。对有限词 $w$，记 $|w|_{\\mathrm{pal}}$ 为将 $w$ 写成非空回文拼接所需的最少回文数。对每个长度 $n$，令\n\n$$\\mathrm{PL}_f(n)=\\max\\{|w|_{\\mathrm{pal}}:w\\text{ 是 }f\\text{ 中长度为 }n\\text{ 的因子}\\}.$$\n\n证明或否证下述猜想\n\n$$\\limsup_{n\\to\\infty}\\frac{\\mathrm{PL}_f(n)}{\\ln n}=\\frac{2}{3\\ln\\tau},\\qquad \\tau=\\frac{1+\\sqrt5}{2}.$$",
+          "title": "Ambrož–Kadlec–Masáková–Pelantová 关于斐波那契词因子回文长度的猜想",
+          "value": "确定这个常数可以刻画斐波那契词中给定长度的因子在最不利情形下需要多少个回文块。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Petr Ambrož",
+          "Ondřej Kadlec",
+          "Zuzana Masáková",
+          "Edita Pelantová"
+        ],
+        "locator": "arXiv:1812.00711v2, §4, Fibonacci-word paragraph, printed p. 10, “This makes us conjecture that” and the ensuing displayed equality. See also §7(iii), p. 15. The exact-length maximum is defined in §1, p. 2.",
+        "path": "README.md",
+        "prior_credit": "The four authors obtained upper estimates in §4 using Proposition 9, including the reported bound 28/(39 ln τ) from k = 13. Anna E. Frid identified a family of Fibonacci prefixes, proved its palindromic lengths are at most 2k+1, and conjectured the matching lower bound in Numeration 2018, Conjecture 2. TrureTuring proves those prefix lengths equal 2k+1. The argument in Ambrož and Pelantová, Remark 11, then yields the weaker all-factor logarithmic limsup lower bound 1/(3 ln τ).",
+        "revision": "c52505383618beddd056f23011b11f424279c8c0",
+        "sha256": "2d76c1bdcd21fd7082f90765f5703811c9ca6d9ca0c325eac0830cfb512d3032"
+      },
+      "state": "preparing",
+      "target_digest": "e1260c8c10729ad016136b682d0d80ca146336373d9c4034ccf3d839e2b31995"
+    }
+  }
 }
