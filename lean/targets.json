@@ -24,6 +24,30 @@
           "value": "确定这个常数可以刻画斐波那契词中给定长度的因子在最不利情形下需要多少个回文块。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty word has cost zero. The limsup takes the cofinal sequence of lengths n+2, whose logarithms are positive.",
+        "correspondence": {
+          "conclusion": "The integer-length limsup is equal to 2/(3 ln τ), with τ=(1+√5)/2 and ln the natural logarithm.",
+          "correspondence": "Finite substitution iterates exhaust the factors of the infinite fixed point. List.IsInfix expresses contiguous occurrence. List.Palindrome and Nat.find express the ordinary minimum. The bounded nonempty natural cost set has supremum equal to its maximum.",
+          "definitions": "§1, p. 2 defines the maximum. §2, p. 3 gives contiguous factors, reversal palindromes and the minimum number of pieces. §4, pp. 9–10 gives the substitution and τ.",
+          "hypotheses": "Use the one-sided fixed point starting with a of a ↦ ab and b ↦ a. The factor length is fixed before taking the maximum over all starting positions.",
+          "reviewer": "site-review-Ub2FYphxxo9yvW90KsPdIxLo2x0bZ-DFLVjQleSSf3c",
+          "scope": "A single conjectural equality in §4. §7(iii) discusses the same equality and the lower bound obtained from Frid’s prefix family. The Thue–Morse equality and the questions about combined palindromic and antipalindromic length are separate.",
+          "source_statement": "arXiv:1812.00711v2, §4, p. 10, explicitly conjectures that the limsup of the maximum ordinary palindromic length of an exact-length Fibonacci factor divided by ln n is 2/(3 ln τ)."
+        },
+        "dependencies": "The target uses Mathlib for list predicates, Nat.find, natural suprema, the natural logarithm, the golden ratio and the extended-real limsup. The upstream results describe provenance and related bounds.",
+        "domains": "One binary infinite word, finite Boolean lists, and natural lengths and counts. The quotient is real and the limsup uses extended reals.",
+        "evidence": {
+          "audit_sha256": "14748e217555116971e5ca67c5d3877003bb449ada38581d063c7d875e43b848",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7b4e8504ce2361eb0eaafb8ff1ebd5a06c56b7c34164afb9af77e26380759e81"
+        },
+        "nonvacuity": "Singleton pieces decompose any finite word. The nested substitution iterates have unbounded length, so a prefix of any prescribed length is among the factors. All costs for length n are at most n.",
+        "preparer": "site-publication-c52505383618beddd056f23011b11f424279c8c0",
+        "reviewer": "site-review-Ub2FYphxxo9yvW90KsPdIxLo2x0bZ-DFLVjQleSSf3c",
+        "source_sha256": "2d76c1bdcd21fd7082f90765f5703811c9ca6d9ca0c325eac0830cfb512d3032",
+        "target_digest": "e1260c8c10729ad016136b682d0d80ca146336373d9c4034ccf3d839e2b31995"
+      },
       "source": {
         "authors": [
           "Petr Ambrož",
@@ -37,7 +61,7 @@
         "revision": "c52505383618beddd056f23011b11f424279c8c0",
         "sha256": "2d76c1bdcd21fd7082f90765f5703811c9ca6d9ca0c325eac0830cfb512d3032"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e1260c8c10729ad016136b682d0d80ca146336373d9c4034ccf3d839e2b31995"
     }
   }
