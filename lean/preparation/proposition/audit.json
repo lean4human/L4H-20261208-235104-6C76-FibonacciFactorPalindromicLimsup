@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The index-zero iterate is a single letter. The length strictly increases because every iterate starts with a.",
+      "clause": "fibonacci-word",
+      "conclusion": "The nested finite words converge in the prefix sense to the infinite Fibonacci word.",
+      "definitions": "true denotes a and false denotes b. The substitution maps a to ab and b to a, starting with [a].",
+      "dependencies": "List.flatMap concatenates the letter images in order.",
+      "hypotheses": "Use the fixed point beginning with a.",
+      "nonvacuity": "Each iterate is a prefix of the next. Every prescribed finite length occurs as a prefix of a sufficiently long iterate.",
+      "quantifiers": "The substitution is fixed for both letters and iterated over all natural indices.",
+      "scope_and_credit": "The substitution and fixed point are specified in §4, pp. 9–10.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty list of pieces yields the stated zero cost on the empty word. Removing empty pieces never increases cost.",
+      "clause": "ordinary-palindromic-length",
+      "conclusion": "Nat.find returns the least admissible count.",
+      "definitions": "The list of pieces flattens to the input, has the specified count, and consists of nonempty palindromes.",
+      "dependencies": "List.Palindrome, singleton decomposition and Nat.find.",
+      "hypotheses": "Every piece is a reversal palindrome.",
+      "nonvacuity": "The list of singleton pieces is a decomposition of cost w.length.",
+      "quantifiers": "Minimize the number of pieces over all decompositions of each finite word.",
+      "scope_and_credit": "Ordinary palindromic length as defined by the authors in §2, p. 3. The mixed cost is treated in their distinct §6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length zero the empty factor occurs and has cost zero.",
+      "clause": "maximum-over-factors",
+      "conclusion": "The natural supremum gives the exact-length maximum in §1.",
+      "definitions": "isFactor requires w.length = n and an infix in some substitution iterate. maxPL takes the supremum of attained natural costs.",
+      "dependencies": "isFactor, List.IsInfix, pl and the natural sSup.",
+      "hypotheses": "Each finite factor is contained in a finite iterate of the Fibonacci substitution.",
+      "nonvacuity": "A length-n prefix yields a cost in the set. The singleton decomposition bounds every such cost by n.",
+      "quantifiers": "For every n, the set includes all factors of exactly n letters, with arbitrary positions.",
+      "scope_and_credit": "All contiguous factors are eligible. Frid’s independent result concerns an explicit family at position zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dropping lengths zero and one preserves the limsup along the natural tail.",
+      "clause": "limsup-equality",
+      "conclusion": "The EReal limsup equals the real constant 2/(3 ln τ) embedded in EReal.",
+      "definitions": "The numerator uses maxPL. Real.log is the natural logarithm and Real.goldenRatio is (1+√5)/2.",
+      "dependencies": "Filter.limsup atTop with the real quotient coerced to EReal.",
+      "hypotheses": "The length n+2 gives positive logarithmic denominators.",
+      "nonvacuity": "For every length the real quotient is defined on this tail. The extended-real codomain also accommodates an unbounded sequence.",
+      "quantifiers": "Take the limsup along all natural lengths tending to infinity.",
+      "scope_and_credit": "§4, p. 10 credits all four authors. §7(iii) puts the conjecture in the context of Frid’s weaker lower bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7b4e8504ce2361eb0eaafb8ff1ebd5a06c56b7c34164afb9af77e26380759e81",
+  "repository": "lean4human/L4H-20261208-235104-6C76-FibonacciFactorPalindromicLimsup",
+  "reviewer_operation": "site-review-Ub2FYphxxo9yvW90KsPdIxLo2x0bZ-DFLVjQleSSf3c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The four mapped clauses recover the particular fixed point, its ordinary palindromic length, the maximum over all exact-length factors and the exact logarithmic limsup. They account for §1, §2 and the definition and conjecture in §4 of arXiv:1812.00711v2. The §7(iii) discussion and the cited weaker bounds remain background.",
+  "source_digest": "2d76c1bdcd21fd7082f90765f5703811c9ca6d9ca0c325eac0830cfb512d3032",
+  "target_id": "proposition"
+}
